@@ -1,0 +1,27 @@
+{
+    "name": "webpack-template",
+    "version": "1.0.0",
+    "description": "",
+    "main": "webpack.common.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jasonac1/webpack-template.git"
+    },
+    "keywords": [],
+    "author": "jasonac",
+    "license": "MIT",
+    "type": "module",
+    "bugs": {
+        "url": "https://github.com/jasonac1/webpack-template/issues"
+    },
+    "homepage": "https://github.com/jasonac1/webpack-template#readme",
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.15.0",
+        "globals": "^17.14.0",
+        "prettier": "3.10.1"
+    }
+}
