@@ -3,15 +3,30 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title></title>
+        <title>Weather App</title>
     </head>
     <body>
-        <form action="#">
-            <div class="form-control">
-                <label for="location"></label>
-                <input type="text" id="location" name="location" />
+        <div class="weather-card">
+            <form action="#">
+                <div class="form-control">
+                    <label for="location"></label>
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="e.g: Jakarta or 30, 30"
+                    />
+                </div>
+                <button type="submit">Search</button>
+                <button type="button" id="here"></button>
+            </form>
+            <div class="weather-condition">
+                <h1 class="location">London</h1>
+                <div class="condition-icon"></div>
+                <h2 class="temp">79°F</h2>
+                <p class="condition">Cloudy</p>
             </div>
-            <button type="submit">Search location</button>
-        </form>
+            <button class="toggle-unit">Toggle unit</button>
+        </div>
     </body>
 </html>
