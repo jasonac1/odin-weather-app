@@ -129,6 +129,12 @@ body {
         }
     }
 
+    .loading {
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 25%;
+    }
+
     .toggle-unit {
         background-color: var(--blue);
     }

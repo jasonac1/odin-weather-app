@@ -14,6 +14,7 @@ import "./styles.css";
             const formData = new FormData(form);
             const location = formData.get("location");
             try {
+                displayController.displayLoading();
                 const weatherData = await getWeatherData(location);
                 displayController.displayWeatherCard(weatherData);
             } catch (error) {
@@ -57,6 +58,7 @@ import "./styles.css";
         (async () => {
             try {
                 const position = await getCurrentPosition();
+                displayController.displayLoading();
                 const weatherData = await getWeatherData(
                     `${position.coords.latitude}, ${position.coords.longitude}`,
                 );

@@ -124,5 +124,21 @@ export default function () {
         weatherConditionDiv.textContent = error;
     }
 
-    return { displayWeatherCard, displayError, setUnit };
+    function displayLoading() {
+        displayWeatherCard();
+        const weatherConditionDiv =
+            document.querySelector(".weather-condition");
+        weatherConditionDiv.classList.add("loading");
+        import("./anims/loading.gif")
+            .then((module) => {
+                weatherConditionDiv.style.backgroundImage = `url(${module.default})`;
+            })
+            .catch(() => {
+                weatherConditionDiv.textContent = new Error(
+                    "Failed to load icon",
+                );
+            });
+    }
+
+    return { displayWeatherCard, displayError, displayLoading, setUnit };
 }
