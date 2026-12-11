@@ -1,28 +1,69 @@
 import getWeatherData from "./weather.js";
+import DisplayController from "./display.js";
 import "./styles.css";
 
-function geoError() {
-    alert("Location services unavailable");
-}
+(function appController() {
+    const displayController = DisplayController();
+    displayController.displayWeatherCard(undefined, "C");
 
-const form = document.querySelector("form");
-form.addEventListener("submit", (e) => {
-    const formData = new FormData(form);
-    const location = formData.get("location");
-    getWeatherData(location).then(console.log);
+    const body = document.querySelector("body");
+    body.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        if (e.target.matches("form")) {
+            const formData = new FormData(form);
+            const location = formData.get("location");
+            try {
+                const weatherData = await getWeatherData(location);
+                displayController.displayWeatherCard(weatherData, "C");
+            } catch (error) {
+                displayController.displayError(error);
+            }
+        }
+    });
 
-    e.preventDefault();
-});
+    body.addEventListener("click", (e) => {
+        const getWeatherHereButton = e.target;
+        if (!getWeatherHereButton.matches("#here")) {
+            return;
+        }
 
-const getWeatherHereButton = document.querySelector("#here");
-getWeatherHereButton.addEventListener("click", () => {
-    if ("geolocation" in navigator) {
-        navigator.geolocation.getCurrentPosition(function success(position) {
-            getWeatherData(
-                `${position.coords.latitude},${position.coords.longitude}`,
-            ).then(console.log);
-        }, geoError);
-    } else {
-        geoError();
-    }
-});
+        try {
+            if (!("geolocation" in navigator))
+                throw new Error("Geolocation is unavailable to your browser");
+        } catch (error) {
+            displayController.displayError(error);
+        }
+
+        async function getCurrentPosition() {
+            try {
+                return await new Promise((resolve, reject) => {
+                    navigator.geolocation.getCurrentPosition(
+                        function success(position) {
+                            resolve(position);
+                        },
+                        function fail() {
+                            reject();
+                        },
+                    );
+                });
+            } catch (error) {
+                throw new Error("Location services unavailable", {
+                    cause: error,
+                });
+            }
+        }
+
+        (async () => {
+            try {
+                const position = await getCurrentPosition();
+                const weatherData = await getWeatherData(
+                    `${position.coords.latitude}, ${position.coords.longitude}`,
+                );
+                displayController.displayWeatherCard(weatherData, "C");
+            } catch (error) {
+                displayController.displayError(error);
+            }
+        })();
+    });
+})();

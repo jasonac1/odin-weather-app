@@ -121,7 +121,6 @@ body {
         }
 
         .condition-icon {
-            background-image: url("./icons/cloudy.svg");
             background-repeat: no-repeat;
             background-position: center;
             background-size: 100%;
@@ -138,4 +137,14 @@ body {
 form {
     display: flex;
     gap: 1rem;
+
+    input,
+    button[type="submit"] {
+        flex: 1;
+    }
+
+    label {
+        font-size: 2rem;
+        margin-right: 1rem;
+    }
 }
