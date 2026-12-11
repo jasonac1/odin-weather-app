@@ -4,7 +4,7 @@ import "./styles.css";
 
 (function appController() {
     const displayController = DisplayController();
-    displayController.displayWeatherCard(undefined, "C");
+    displayController.displayWeatherCard();
 
     const body = document.querySelector("body");
     body.addEventListener("submit", async (e) => {
@@ -15,7 +15,7 @@ import "./styles.css";
             const location = formData.get("location");
             try {
                 const weatherData = await getWeatherData(location);
-                displayController.displayWeatherCard(weatherData, "C");
+                displayController.displayWeatherCard(weatherData);
             } catch (error) {
                 displayController.displayError(error);
             }
@@ -60,7 +60,7 @@ import "./styles.css";
                 const weatherData = await getWeatherData(
                     `${position.coords.latitude}, ${position.coords.longitude}`,
                 );
-                displayController.displayWeatherCard(weatherData, "C");
+                displayController.displayWeatherCard(weatherData);
             } catch (error) {
                 displayController.displayError(error);
             }

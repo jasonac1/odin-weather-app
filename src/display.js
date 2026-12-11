@@ -18,7 +18,13 @@ export default function () {
         return element;
     }
 
-    function displayWeatherCard(weatherData, unit) {
+    let unit = "C";
+
+    function setUnit(u) {
+        unit = u;
+    }
+
+    function displayWeatherCard(weatherData) {
         const weatherCardDiv = createElementFromSelector(".weather-card");
 
         const weatherSearchForm = createElementFromSelector("form@action=#");
@@ -86,7 +92,12 @@ export default function () {
 
         const toggleUnitButton =
             createElementFromSelector("button.toggle-unit");
-        toggleUnitButton.textContent = `Toggle Unit (°${unit === "C" ? "F" : "C"})`;
+        toggleUnitButton.textContent = `Toggle unit to °${unit === "C" ? "F" : "C"}`;
+
+        toggleUnitButton.addEventListener("click", () => {
+            setUnit(unit === "C" ? "F" : "C");
+            displayWeatherCard(weatherData);
+        });
 
         weatherCardDiv.appendChild(weatherSearchForm);
         weatherSearchForm.appendChild(FormControlLocationDiv);
@@ -113,5 +124,5 @@ export default function () {
         weatherConditionDiv.textContent = error;
     }
 
-    return { displayWeatherCard, displayError };
+    return { displayWeatherCard, displayError, setUnit };
 }
