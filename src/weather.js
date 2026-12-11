@@ -18,6 +18,6 @@ export default async function (location) {
             address: data.resolvedAddress,
         };
     } catch (error) {
-        console.error(error);
+        throw new Error("Failed to fetch data", { cause: error });
     }
 }
